@@ -1,0 +1,163 @@
+'use client'
+
+import { useRef, useEffect } from 'react'
+import Image from 'next/image'
+import { motion, useReducedMotion } from 'framer-motion'
+import { gsap } from '@/lib/gsap'
+
+const IMAGES = [
+  { src: '/assets/cube-1.jpg', alt: 'HoloCube proyectando asistente holográfico — vista frontal' },
+  { src: '/assets/cube-2.jpg', alt: 'HoloCube con iluminación azul — detalle superior' },
+  { src: '/assets/cube-3.jpg', alt: 'HoloCube en entorno educativo — perspectiva lateral' },
+]
+
+function GalleryCell({
+  src,
+  alt,
+  gridArea,
+  index,
+}: {
+  src: string; alt: string; gridArea: string; index: number
+}) {
+  const cellRef    = useRef<HTMLDivElement>(null)
+  const overlayRef = useRef<HTMLDivElement>(null)
+  const textRef    = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const cell    = cellRef.current
+    const overlay = overlayRef.current
+    const text    = textRef.current
+    if (!cell || !overlay || !text) return
+
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const onEnter = () => {
+        gsap.to(overlay, { opacity: 1, duration: 0.35, ease: 'power2.out' })
+        gsap.to(text,    { y: 0, opacity: 1, duration: 0.4, ease: 'power3.out' })
+        gsap.to(cell,    { boxShadow: 'inset 0 0 0 1px #00B4FF', duration: 0.3 })
+      }
+      const onLeave = () => {
+        gsap.to(overlay, { opacity: 0, duration: 0.35, ease: 'power2.in' })
+        gsap.to(text,    { y: 16, opacity: 0, duration: 0.3 })
+        gsap.to(cell,    { boxShadow: 'inset 0 0 0 0px #00B4FF', duration: 0.3 })
+      }
+      cell.addEventListener('mouseenter', onEnter)
+      cell.addEventListener('mouseleave', onLeave)
+      return () => {
+        cell.removeEventListener('mouseenter', onEnter)
+        cell.removeEventListener('mouseleave', onLeave)
+      }
+    })
+    return () => mm.revert()
+  }, [])
+
+  return (
+    <motion.div
+      ref={cellRef}
+      initial={{ opacity: 0, scale: 0.97 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.65, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+      style={{
+        gridArea,
+        position: 'relative',
+        overflow: 'hidden',
+        borderRadius: 3,
+        background: '#080B12',
+        aspectRatio: index === 0 ? '4/5' : '4/3',
+      }}
+    >
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        style={{ objectFit: 'cover', mixBlendMode: 'lighten', opacity: 0.85 }}
+        sizes="(max-width: 768px) 90vw, (max-width: 1200px) 50vw, 33vw"
+      />
+
+      {/* Hover overlay */}
+      <div
+        ref={overlayRef}
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'rgba(5,5,8,0.78)',
+          opacity: 0,
+          display: 'flex',
+          alignItems: 'flex-end',
+          padding: 'clamp(1rem, 3vw, 2rem)',
+        }}
+      >
+        <div
+          ref={textRef}
+          style={{ transform: 'translateY(16px)', opacity: 0 }}
+        >
+          <p className="hud-tag" style={{ marginBottom: '0.4rem' }}>// UNIDAD {index + 1}</p>
+          <p style={{
+            fontFamily: 'var(--font-orbitron, "Orbitron", sans-serif)',
+            fontSize: '0.85rem',
+            fontWeight: 700,
+            letterSpacing: '0.15em',
+            color: '#fff',
+          }}>
+            PROYECCIÓN ACTIVA
+          </p>
+        </div>
+      </div>
+    </motion.div>
+  )
+}
+
+export default function Gallery() {
+  return (
+    <section
+      id="galeria"
+      style={{
+        background: '#050508',
+        padding: 'clamp(5rem, 10vw, 9rem) clamp(1.5rem, 6vw, 8rem)',
+      }}
+    >
+      {/* Section header with glitch */}
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        style={{ marginBottom: '3rem' }}
+      >
+        <p className="hud-tag" style={{ marginBottom: '0.75rem' }}>// REGISTRO VISUAL</p>
+        <h2
+          className="section-title glitch-title"
+          data-text="EN OPERACIÓN"
+        >
+          EN OPERACIÓN
+        </h2>
+      </motion.div>
+
+      {/* Asymmetric grid */}
+      <div style={{
+        display: 'grid',
+        gridTemplateColumns: '2fr 1fr',
+        gridTemplateRows: 'auto auto',
+        gridTemplateAreas: '"big small1" "big small2"',
+        gap: '12px',
+        maxWidth: 1100,
+      }}>
+        <GalleryCell src={IMAGES[0].src} alt={IMAGES[0].alt} gridArea="big"    index={0} />
+        <GalleryCell src={IMAGES[1].src} alt={IMAGES[1].alt} gridArea="small1" index={1} />
+        <GalleryCell src={IMAGES[2].src} alt={IMAGES[2].alt} gridArea="small2" index={2} />
+      </div>
+
+      {/* Mobile stack */}
+      <style>{`
+        @media (max-width: 640px) {
+          #galeria > div:last-of-type {
+            grid-template-columns: 1fr !important;
+            grid-template-rows: auto !important;
+            grid-template-areas: "big" "small1" "small2" !important;
+          }
+        }
+      `}</style>
+    </section>
+  )
+}
