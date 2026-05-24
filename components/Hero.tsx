@@ -124,7 +124,7 @@ export default function Hero() {
         }}
       >
         {/* Title words */}
-        <div ref={textRef} style={{ marginBottom: '1.5rem', fontSize: '3em', fontFamily: 'var(--font-orbitron, "Orbitron", sans-serif)', fontWeight: 700, lineHeight: 1.1
+        <div ref={textRef} style={{ marginBottom: '1.5rem', fontSize: 'clamp(1.5rem, 3vw, 3rem)', fontFamily: 'var(--font-orbitron, "Orbitron", sans-serif)', fontWeight: 700, lineHeight: 1.1
          }}>
           HOLOSPHERE <br /> TECHNOLOGIES
         </div>
@@ -174,7 +174,7 @@ export default function Hero() {
 
       <style>{`
         @media (max-width: 1024px) {
-          #hero [style*="right: 'clamp(2rem, 10vw, 14rem)'"] {
+          #hero [style*="right: clamp(2rem, 10vw, 14rem)"] {
             width: clamp(140px, 25vw, 320px) !important;
             height: clamp(140px, 25vw, 320px) !important;
           }
@@ -185,8 +185,9 @@ export default function Hero() {
             justify-content: center !important;
             padding: 5rem 1.2rem 2rem !important;
             min-height: 100dvh !important;
+            fontSize: 0.9rem !important;
           }
-          #hero [style*="zIndex: 3"] {
+          #hero [style*="z-index: 3"] {
             max-width: 100% !important;
             padding: 0 !important;
             order: 1 !important;
@@ -194,7 +195,7 @@ export default function Hero() {
           #hero [style*="font-size: 3em"] {
             font-size: 1.8em !important;
           }
-          #hero [style*="right: 'clamp(2rem, 10vw, 14rem)'"] {
+          #hero [style*="right: clamp(2rem, 10vw, 14rem)"] {
             position: relative !important;
             right: auto !important;
             top: auto !important;
@@ -213,12 +214,12 @@ export default function Hero() {
             font-size: 1.4em !important;
             letter-spacing: 0.08em !important;
           }
-          #hero [style*="whiteSpace: 'nowrap'"] {
+          #hero [style*="white-space: nowrap"] {
             white-space: normal !important;
             font-size: 0.6rem !important;
             letter-spacing: 0.12em !important;
           }
-          #hero [style*="right: 'clamp(2rem, 10vw, 14rem)'"] {
+          #hero [style*="right: clamp(2rem, 10vw, 14rem)"] {
             width: 55vw !important;
             height: 55vw !important;
           }

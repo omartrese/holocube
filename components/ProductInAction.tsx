@@ -44,7 +44,7 @@ export default function ProductInAction() {
   useEffect(() => {
     const mm = gsap.matchMedia()
 
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
+    mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
       const items = featuresRef.current.filter(Boolean) as HTMLDivElement[]
       if (!pinRef.current || items.length === 0) return
 
@@ -71,7 +71,7 @@ export default function ProductInAction() {
       return () => { tl.kill(); ScrollTrigger.getAll().forEach(t => t.kill()) }
     })
 
-    mm.add('(prefers-reduced-motion: reduce)', () => {
+    mm.add('(prefers-reduced-motion: reduce), (max-width: 767px)', () => {
       const items = featuresRef.current.filter(Boolean) as HTMLDivElement[]
       gsap.set(items, { opacity: 1, x: 0 })
     })
@@ -204,10 +204,10 @@ export default function ProductInAction() {
           .product-grid > div:first-child {
             max-width: 240px !important;
           }
-          #producto > [style*="marginBottom: '4rem'"] {
+          #producto > [style*="margin-bottom: 4rem"] {
             margin-bottom: 2rem !important;
           }
-          #producto [style*="padding: '0 clamp(1.5rem, 6vw, 8rem)'"] {
+          #producto [style*="padding: 0 clamp(1.5rem, 6vw, 8rem)"] {
             padding-left: 1.5rem !important;
             padding-right: 1.5rem !important;
           }
@@ -220,7 +220,7 @@ export default function ProductInAction() {
           .product-grid > div:first-child {
             max-width: 180px !important;
           }
-          #producto [style*="padding: '0 clamp(1.5rem, 6vw, 8rem)'"] {
+          #producto [style*="padding: 0 clamp(1.5rem, 6vw, 8rem)"] {
             padding-left: 1rem !important;
             padding-right: 1rem !important;
           }

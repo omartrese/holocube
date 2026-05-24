@@ -208,7 +208,7 @@ export default function Mission() {
           .mission-grid {
             gap: 2rem !important;
           }
-          #nosotros [style*="marginBottom: '5rem'"] {
+          #nosotros [style*="margin-bottom: 5rem"] {
             margin-bottom: 3rem !important;
           }
         }
@@ -228,7 +228,7 @@ export default function Mission() {
           #nosotros {
             padding: 3rem 1rem !important;
           }
-          #nosotros [style*="marginBottom: '4rem'"] {
+          #nosotros [style*="margin-bottom: 4rem"] {
             margin-bottom: 2rem !important;
           }
         }
@@ -237,7 +237,7 @@ export default function Mission() {
             padding: 1rem !important;
             gap: 1rem !important;
           }
-          .stats-grid [style*="fontSize: 'clamp(2.5rem, 5vw, 4rem)'"] {
+          .stats-grid [style*="font-size: clamp(2.5rem, 5vw, 4rem)"] {
             font-size: 2rem !important;
           }
         }

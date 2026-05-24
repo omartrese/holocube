@@ -416,16 +416,13 @@ export default function Features() {
           section#capacidades {
             padding: 3rem 1rem !important;
           }
-          #capacidades [style*="marginBottom: '3.5rem'"] {
+          #capacidades [style*="margin-bottom: 3.5rem"] {
             margin-bottom: 1.5rem !important;
           }
         }
         @media (max-width: 480px) {
           .feature-card {
             padding: 1rem !important;
-          }
-          #capacidades [style*="flex"] .StatCounter {
-            padding: 0.4rem 0 !important;
           }
         }
       `}</style>

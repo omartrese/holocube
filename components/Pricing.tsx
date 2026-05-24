@@ -328,7 +328,7 @@ export default function Pricing() {
             gap: 1rem !important;
             grid-template-columns: 1fr !important;
           }
-          #versiones [style*="textAlign: 'center'"] {
+          #versiones [style*="text-align: center"] {
             margin-bottom: 2rem !important;
           }
         }

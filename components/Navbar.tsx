@@ -72,13 +72,13 @@ export default function Navbar() {
         </a>
 
         {/* Desktop links */}
-        <ul style={{
-          display: 'flex',
-          gap: '2.5rem',
-          listStyle: 'none',
-          margin: 0,
-        }}
+        <ul
           className="hidden md:flex"
+          style={{
+            gap: '2.5rem',
+            listStyle: 'none',
+            margin: 0,
+          }}
         >
           {NAV_LINKS.map(link => (
             <li key={link.href}>
@@ -120,7 +120,6 @@ export default function Navbar() {
             background: 'none',
             border: 'none',
             padding: '0.5rem',
-            display: 'flex',
             flexDirection: 'column',
             gap: '5px',
           }}

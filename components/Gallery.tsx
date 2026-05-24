@@ -165,6 +165,11 @@ export default function Gallery() {
             grid-column-start: 2 !important;
           }
         }
+        @media (max-width: 767px) {
+          #galeria {
+            display: none !important;
+          }
+        }
         @media (max-width: 640px) {
           .gallery-grid {
             grid-template-columns: 1fr !important;
@@ -177,7 +182,7 @@ export default function Gallery() {
           #galeria {
             padding: 3rem 1rem !important;
           }
-          #galeria [style*="marginBottom: '3rem'"] {
+          #galeria [style*="margin-bottom: 3rem"] {
             margin-bottom: 1.5rem !important;
           }
         }
