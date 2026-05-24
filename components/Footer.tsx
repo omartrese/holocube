@@ -120,6 +120,34 @@ export default function Footer() {
           EL FUTURO DEL APRENDIZAJE. PROYECTADO.
         </p>
       </div>
+
+      <style>{`
+        @media (max-width: 767px) {
+          footer > div:first-of-type {
+            flex-direction: column !important;
+            align-items: center !important;
+            text-align: center !important;
+          }
+          footer > div:first-of-type > a {
+            align-items: center !important;
+          }
+          footer > div:last-of-type {
+            flex-direction: column !important;
+            text-align: center !important;
+          }
+        }
+        @media (max-width: 480px) {
+          footer {
+            padding: 2rem 1rem !important;
+            gap: 1.5rem !important;
+          }
+          footer ul {
+            flex-direction: column !important;
+            align-items: center !important;
+            gap: 1rem !important;
+          }
+        }
+      `}</style>
     </footer>
   )
 }

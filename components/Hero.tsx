@@ -191,6 +191,9 @@ export default function Hero() {
             padding: 0 !important;
             order: 1 !important;
           }
+          #hero [style*="font-size: 3em"] {
+            font-size: 1.8em !important;
+          }
           #hero [style*="right: 'clamp(2rem, 10vw, 14rem)'"] {
             position: relative !important;
             right: auto !important;
@@ -203,6 +206,21 @@ export default function Hero() {
           }
           .scroll-indicator {
             display: none !important;
+          }
+        }
+        @media (max-width: 480px) {
+          #hero [style*="font-size: 3em"] {
+            font-size: 1.4em !important;
+            letter-spacing: 0.08em !important;
+          }
+          #hero [style*="whiteSpace: 'nowrap'"] {
+            white-space: normal !important;
+            font-size: 0.6rem !important;
+            letter-spacing: 0.12em !important;
+          }
+          #hero [style*="right: 'clamp(2rem, 10vw, 14rem)'"] {
+            width: 55vw !important;
+            height: 55vw !important;
           }
         }
       `}</style>

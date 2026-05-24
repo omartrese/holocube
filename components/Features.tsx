@@ -404,6 +404,7 @@ export default function Features() {
         @media (max-width: 767px) {
           .features-grid {
             grid-template-columns: 1fr !important;
+            gap: 8px !important;
           }
           .features-grid > div {
             grid-column: 1 !important;
@@ -411,6 +412,20 @@ export default function Features() {
           }
           .feature-card {
             padding: 1.2rem !important;
+          }
+          section#capacidades {
+            padding: 3rem 1rem !important;
+          }
+          #capacidades [style*="marginBottom: '3.5rem'"] {
+            margin-bottom: 1.5rem !important;
+          }
+        }
+        @media (max-width: 480px) {
+          .feature-card {
+            padding: 1rem !important;
+          }
+          #capacidades [style*="flex"] .StatCounter {
+            padding: 0.4rem 0 !important;
           }
         }
       `}</style>

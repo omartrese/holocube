@@ -315,13 +315,26 @@ export default function Pricing() {
 
       {/* Responsive */}
       <style>{`
+        @media (max-width: 1024px) {
+          #versiones > div:last-of-type {
+            gap: 1.5rem !important;
+          }
+        }
         @media (max-width: 767px) {
           #versiones {
-            padding-left: 1rem !important;
-            padding-right: 1rem !important;
+            padding: 3rem 1rem !important;
           }
           #versiones > div:last-of-type {
-            gap: 1.2rem !important;
+            gap: 1rem !important;
+            grid-template-columns: 1fr !important;
+          }
+          #versiones [style*="textAlign: 'center'"] {
+            margin-bottom: 2rem !important;
+          }
+        }
+        @media (max-width: 480px) {
+          #versiones {
+            padding: 2.5rem 0.75rem !important;
           }
         }
       `}</style>

@@ -194,7 +194,7 @@ export default function ProductInAction() {
         @media (max-width: 767px) {
           .product-grid {
             grid-template-columns: 1fr !important;
-            gap: 2rem !important;
+            gap: 1.5rem !important;
             padding: 0 1.5rem !important;
           }
           .product-grid [style*="opacity: 0"] {
@@ -202,7 +202,27 @@ export default function ProductInAction() {
             transform: none !important;
           }
           .product-grid > div:first-child {
-            max-width: 280px !important;
+            max-width: 240px !important;
+          }
+          #producto > [style*="marginBottom: '4rem'"] {
+            margin-bottom: 2rem !important;
+          }
+          #producto [style*="padding: '0 clamp(1.5rem, 6vw, 8rem)'"] {
+            padding-left: 1.5rem !important;
+            padding-right: 1.5rem !important;
+          }
+        }
+        @media (max-width: 480px) {
+          .product-grid {
+            gap: 1rem !important;
+            padding: 0 1rem !important;
+          }
+          .product-grid > div:first-child {
+            max-width: 180px !important;
+          }
+          #producto [style*="padding: '0 clamp(1.5rem, 6vw, 8rem)'"] {
+            padding-left: 1rem !important;
+            padding-right: 1rem !important;
           }
         }
       `}</style>

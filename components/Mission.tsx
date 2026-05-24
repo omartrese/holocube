@@ -219,10 +219,26 @@ export default function Mission() {
           .stats-grid {
             grid-template-columns: 1fr !important;
             padding: 1.5rem !important;
+            gap: 1.5rem !important;
           }
           .stats-grid > div[style*="position: absolute"][style*="left: '33.33%'"],
           .stats-grid > div[style*="position: absolute"][style*="left: '66.66%'"] {
             display: none !important;
+          }
+          #nosotros {
+            padding: 3rem 1rem !important;
+          }
+          #nosotros [style*="marginBottom: '4rem'"] {
+            margin-bottom: 2rem !important;
+          }
+        }
+        @media (max-width: 480px) {
+          .stats-grid {
+            padding: 1rem !important;
+            gap: 1rem !important;
+          }
+          .stats-grid [style*="fontSize: 'clamp(2.5rem, 5vw, 4rem)'"] {
+            font-size: 2rem !important;
           }
         }
       `}</style>

@@ -174,6 +174,17 @@ export default function Gallery() {
             grid-row: auto !important;
             grid-column: 1 !important;
           }
+          #galeria {
+            padding: 3rem 1rem !important;
+          }
+          #galeria [style*="marginBottom: '3rem'"] {
+            margin-bottom: 1.5rem !important;
+          }
+        }
+        @media (max-width: 480px) {
+          #galeria {
+            padding: 2.5rem 0.75rem !important;
+          }
         }
       `}</style>
     </section>
