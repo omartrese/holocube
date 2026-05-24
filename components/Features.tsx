@@ -343,7 +343,7 @@ export default function Features() {
       </motion.div>
 
       {/* 12-column masonry grid */}
-      <div style={{
+      <div className="features-grid" style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(12, 1fr)',
         gridTemplateRows: 'auto',
@@ -382,18 +382,35 @@ export default function Features() {
         </div>
       </div>
 
-      {/* Mobile styles override via a style tag */}
+      {/* Responsive styles */}
       <style>{`
-        @media (max-width: 767px) {
-          #capacidades [style*="gridColumn: 'span 5'"],
-          #capacidades [style*="gridColumn: 'span 4'"],
-          #capacidades [style*="gridColumn: 'span 3'"],
-          #capacidades [style*="gridColumn: 'span 7'"] {
-            grid-column: span 2 !important;
-            grid-row: span 1 !important;
+        @media (max-width: 1024px) {
+          .features-grid {
+            grid-template-columns: repeat(8, 1fr) !important;
           }
-          #capacidades > div:last-of-type {
-            grid-template-columns: repeat(2, 1fr) !important;
+          .features-grid > div[style*="span 5"] {
+            grid-column: span 4 !important;
+          }
+          .features-grid > div[style*="span 7"] {
+            grid-column: span 4 !important;
+          }
+          .features-grid > div[style*="span 4"] {
+            grid-column: span 3 !important;
+          }
+          .features-grid > div[style*="span 3"] {
+            grid-column: span 2 !important;
+          }
+        }
+        @media (max-width: 767px) {
+          .features-grid {
+            grid-template-columns: 1fr !important;
+          }
+          .features-grid > div {
+            grid-column: 1 !important;
+            grid-row: auto !important;
+          }
+          .feature-card {
+            padding: 1.2rem !important;
           }
         }
       `}</style>

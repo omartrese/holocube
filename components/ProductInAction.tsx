@@ -1,7 +1,6 @@
 'use client'
 
 import { useRef, useEffect } from 'react'
-import Image from 'next/image'
 import { gsap, ScrollTrigger } from '@/lib/gsap'
 
 const FEATURES = [
@@ -95,19 +94,20 @@ export default function ProductInAction() {
         <h2 className="section-title">CAPACIDADES DEL SISTEMA</h2>
       </div>
 
-      {/* Pinned container */}
-      <div
-        ref={pinRef}
-        style={{
-          display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gap: '4rem',
-          padding: '0 clamp(1.5rem, 6vw, 8rem)',
-          minHeight: '100dvh',
-          alignItems: 'center',
-        }}
-      >
-        {/* Left: cube image with reticle */}
+        {/* Pinned container */}
+        <div
+          ref={pinRef}
+          className="product-grid"
+          style={{
+            display: 'grid',
+            gridTemplateColumns: '1fr 1fr',
+            gap: '4rem',
+            padding: '0 clamp(1.5rem, 6vw, 8rem)',
+            minHeight: '100dvh',
+            alignItems: 'center',
+          }}
+        >
+        {/* Left: cube video with reticle */}
         <div
           className="reticle"
           style={{
@@ -115,37 +115,34 @@ export default function ProductInAction() {
             aspectRatio: '1 / 1',
             maxWidth: 520,
             margin: '0 auto',
+            background: '#050508',
+            borderRadius: 4,
+            overflow: 'hidden',
           }}
         >
-          <Image
-            src="/assets/cube-1.jpg"
-            alt="HoloCube — producto con iluminación azul"
-            fill
-            style={{ objectFit: 'contain', mixBlendMode: 'lighten' }}
-            sizes="(max-width: 768px) 90vw, 45vw"
-            priority={false}
-          />
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              mixBlendMode: 'lighten',
+              display: 'block',
+              position: 'relative',
+              zIndex: 1,
+              filter: 'drop-shadow(0 0 30px rgba(0,180,255,0.4))',
+            }}
+          >
+            <source src="/assets/cuboGirando.mp4" type="video/mp4" />
+          </video>
           {/* Targeting reticle detail lines */}
-          <div aria-hidden="true" style={{
-            position: 'absolute',
-            bottom: '12%', right: '12%',
-            width: 60, height: 60,
-            border: '1px solid rgba(0,180,255,0.35)',
-            borderRadius: '50%',
-          }} />
-          <div aria-hidden="true" style={{
-            position: 'absolute',
-            bottom: '14%', right: '14%',
-            width: 16, height: 16,
-            background: '#00B4FF',
-            borderRadius: '50%',
-            opacity: 0.4,
-            animation: 'pulse-halo 2s ease-in-out infinite',
-          }} />
         </div>
 
         {/* Right: features list */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
           {FEATURES.map((feat, i) => (
             <div
               key={feat.num}
@@ -184,15 +181,28 @@ export default function ProductInAction() {
         </div>
       </div>
 
-      {/* Mobile: linearized, no pin */}
+      {/* Responsive: linearized, no pin on mobile/tablet */}
       <style>{`
-        @media (max-width: 767px) {
-          #producto [style*="gridTemplateColumns: '1fr 1fr'"] {
-            grid-template-columns: 1fr !important;
+        @media (max-width: 1024px) {
+          .product-grid {
+            gap: 2rem !important;
           }
-          #producto [style*="opacity: 0"] {
+          .product-grid > div:first-child {
+            max-width: 360px !important;
+          }
+        }
+        @media (max-width: 767px) {
+          .product-grid {
+            grid-template-columns: 1fr !important;
+            gap: 2rem !important;
+            padding: 0 1.5rem !important;
+          }
+          .product-grid [style*="opacity: 0"] {
             opacity: 1 !important;
             transform: none !important;
+          }
+          .product-grid > div:first-child {
+            max-width: 280px !important;
           }
         }
       `}</style>

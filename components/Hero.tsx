@@ -1,8 +1,10 @@
 'use client'
 
 import { useRef, useEffect } from 'react'
+import Image from 'next/image'
 import { gsap } from '@/lib/gsap'
 import ParticleField from './ParticleField'
+import { section } from 'framer-motion/client'
 
 const TITLE_WORDS = ['HOLOSPHERE', 'TECHNOLOGIES']
 const TAGLINE = 'EL FUTURO DEL APRENDIZAJE. PROYECTADO.'
@@ -67,7 +69,7 @@ export default function Hero() {
         <ParticleField />
       </div>
 
-      {/* ── Cube halo + video ── */}
+      {/* ── Cube halo + image ── */}
       <div
         aria-hidden="true"
         style={{
@@ -79,8 +81,8 @@ export default function Hero() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          width: 'clamp(260px, 38vw, 560px)',
-          height: 'clamp(260px, 38vw, 560px)',
+          width: 'clamp(200px, 30vw, 420px)',
+          height: 'clamp(200px, 30vw, 420px)',
         }}
       >
         {/* Halo */}
@@ -94,36 +96,21 @@ export default function Hero() {
           }}
         />
 
-        {/* Video — mix-blend-mode: lighten makes black bg disappear */}
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
+        <Image
+          src="/assets/cube-2.png"
+          alt="HoloCube — asistente holográfico 3D"
+          priority
+          width={400}
+          height={400}
           style={{
-            width: '100%',
-            height: '100%',
             objectFit: 'contain',
-            mixBlendMode: 'lighten',
             position: 'relative',
             zIndex: 1,
-            filter: 'drop-shadow(0 0 40px rgba(0,180,255,0.4))',
+            scale: 1.8,
+            animation: 'float 4s ease-in-out infinite',
+            willChange: 'transform',
           }}
-        >
-          <source src="../assets/cuboGirando.mp4" type="video/mp4" />
-          {/* Fallback: CSS animated cube placeholder */}
-        </video>
-
-        {/* CSS fallback cube — shows if video not loaded */}
-        <div
-          style={{
-            position: 'absolute',
-            inset: '20%',
-            border: '1px solid rgba(0,180,255,0.4)',
-            borderRadius: '4px',
-            boxShadow: '0 0 40px rgba(0,180,255,0.2), inset 0 0 40px rgba(0,180,255,0.05)',
-            zIndex: 0,
-          }}
+          sizes="(max-width: 640px) 60vw, (max-width: 1024px) 35vw, 25vw"
         />
       </div>
 
@@ -137,36 +124,9 @@ export default function Hero() {
         }}
       >
         {/* Title words */}
-        <div ref={textRef} style={{ marginBottom: '1.5rem' }}>
-          {TITLE_WORDS.map((word, wi) => (
-            <div
-              key={wi}
-              style={{
-                display: 'block',
-                fontFamily: 'var(--font-orbitron, "Orbitron", sans-serif)',
-                fontSize: 'clamp(2.8rem, 8vw, 7.5rem)',
-                fontWeight: 900,
-                lineHeight: 1.05,
-                letterSpacing: '0.06em',
-                color: '#fff',
-                textShadow: '0 0 40px rgba(0,180,255,0.15)',
-              }}
-            >
-              {word.split('').map((char, ci) => (
-                <span
-                  key={ci}
-                  className="char"
-                  style={{
-                    display: 'inline-block',
-                    clipPath: 'inset(0 100% 0 0)',
-                    opacity: 0,
-                  }}
-                >
-                  {char}
-                </span>
-              ))}
-            </div>
-          ))}
+        <div ref={textRef} style={{ marginBottom: '1.5rem', fontSize: '3em', fontFamily: 'var(--font-orbitron, "Orbitron", sans-serif)', fontWeight: 700, lineHeight: 1.1
+         }}>
+          HOLOSPHERE <br /> TECHNOLOGIES
         </div>
 
         {/* Tagline — CSS typing effect */}
@@ -211,6 +171,41 @@ export default function Hero() {
         <div className="scroll-indicator-line" />
         <span className="scroll-indicator-text">SCROLL</span>
       </div>
+
+      <style>{`
+        @media (max-width: 1024px) {
+          #hero [style*="right: 'clamp(2rem, 10vw, 14rem)'"] {
+            width: clamp(140px, 25vw, 320px) !important;
+            height: clamp(140px, 25vw, 320px) !important;
+          }
+        }
+        @media (max-width: 767px) {
+          #hero {
+            flex-direction: column !important;
+            justify-content: center !important;
+            padding: 5rem 1.2rem 2rem !important;
+            min-height: 100dvh !important;
+          }
+          #hero [style*="zIndex: 3"] {
+            max-width: 100% !important;
+            padding: 0 !important;
+            order: 1 !important;
+          }
+          #hero [style*="right: 'clamp(2rem, 10vw, 14rem)'"] {
+            position: relative !important;
+            right: auto !important;
+            top: auto !important;
+            transform: none !important;
+            width: 50vw !important;
+            height: 50vw !important;
+            margin: 0.5rem auto 0 !important;
+            order: 2 !important;
+          }
+          .scroll-indicator {
+            display: none !important;
+          }
+        }
+      `}</style>
     </section>
   )
 }

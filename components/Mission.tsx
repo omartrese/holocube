@@ -1,62 +1,9 @@
 'use client'
 
 import { useRef, useEffect } from 'react'
+import Image from 'next/image'
 import { motion, useReducedMotion } from 'framer-motion'
 import { gsap, ScrollTrigger } from '@/lib/gsap'
-
-/* ── Orbital SVG decoration ─────────────────────────────────────────────── */
-function OrbitalRings() {
-  return (
-    <svg
-      viewBox="0 0 400 400"
-      fill="none"
-      aria-hidden="true"
-      style={{ width: '100%', maxWidth: 420, opacity: 0.7 }}
-    >
-      {/* Center dot */}
-      <circle cx="200" cy="200" r="8" fill="#00B4FF" opacity="0.6" />
-      <circle cx="200" cy="200" r="16" stroke="#00B4FF" strokeWidth="0.5" opacity="0.3" />
-
-      {/* Orbit 1 — innermost, fast */}
-      <g style={{ transformOrigin: '200px 200px', animation: 'spin 8s linear infinite' }}>
-        <circle cx="200" cy="200" r="70" stroke="rgba(0,180,255,0.25)" strokeWidth="0.5" />
-        <circle cx="270" cy="200" r="5" fill="#00B4FF" opacity="0.8" />
-        <circle cx="270" cy="200" r="2" fill="#fff" />
-      </g>
-
-      {/* Orbit 2 — mid, reverse */}
-      <g style={{ transformOrigin: '200px 200px', animation: 'orbit-reverse 12s linear infinite' }}>
-        <circle cx="200" cy="200" r="120" stroke="rgba(0,180,255,0.18)" strokeWidth="0.5" />
-        <circle cx="80"  cy="200" r="6" fill="#7B4FFF" opacity="0.8" />
-        <circle cx="80"  cy="200" r="2.5" fill="#fff" opacity="0.6" />
-      </g>
-
-      {/* Orbit 3 — outer, slow */}
-      <g style={{ transformOrigin: '200px 200px', animation: 'spin 18s linear infinite' }}>
-        <circle cx="200" cy="200" r="170" stroke="rgba(0,180,255,0.12)" strokeWidth="0.5" />
-        <circle cx="370" cy="200" r="4" fill="#00B4FF" opacity="0.5" />
-
-        {/* Second satellite on outer orbit */}
-        <circle
-          cx="200" cy="30"
-          r="3" fill="#7B4FFF" opacity="0.6"
-        />
-      </g>
-
-      {/* Orbit 4 — outermost dashed ring */}
-      <circle
-        cx="200" cy="200" r="195"
-        stroke="rgba(0,180,255,0.07)"
-        strokeWidth="1"
-        strokeDasharray="4 8"
-      />
-
-      {/* Cross-hair lines */}
-      <line x1="200" y1="0"   x2="200" y2="400" stroke="rgba(0,180,255,0.06)" strokeWidth="0.5" />
-      <line x1="0"   y1="200" x2="400" y2="200" stroke="rgba(0,180,255,0.06)" strokeWidth="0.5" />
-    </svg>
-  )
-}
 
 /* ── Stat items ─────────────────────────────────────────────────────────── */
 const STATS = [
@@ -171,7 +118,7 @@ export default function Mission() {
       </motion.div>
 
       {/* Two-column layout */}
-      <div style={{
+      <div className="mission-grid" style={{
         display: 'grid',
         gridTemplateColumns: '1fr 1fr',
         gap: 'clamp(3rem, 6vw, 6rem)',
@@ -215,7 +162,7 @@ export default function Mission() {
           ))}
         </div>
 
-        {/* Right — orbital SVG */}
+        {/* Right — cube logo */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -223,12 +170,18 @@ export default function Mission() {
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           style={{ display: 'flex', justifyContent: 'center' }}
         >
-          <OrbitalRings />
+          <Image
+            src="/assets/cubeLogo.webp"
+            alt="HoloCube Logo"
+            width={400}
+            height={400}
+            style={{ width: '100%', maxWidth: '90%', aspectRatio: '1', objectFit: 'contain', height: 'auto' }}
+          />
         </motion.div>
       </div>
 
       {/* Stats row */}
-      <div style={{
+      <div className="stats-grid" style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(3, 1fr)',
         gap: '2rem',
@@ -249,14 +202,27 @@ export default function Mission() {
         ))}
       </div>
 
-      {/* Mobile */}
+      {/* Responsive */}
       <style>{`
+        @media (max-width: 1024px) {
+          .mission-grid {
+            gap: 2rem !important;
+          }
+          #nosotros [style*="marginBottom: '5rem'"] {
+            margin-bottom: 3rem !important;
+          }
+        }
         @media (max-width: 767px) {
-          #nosotros [style*="gridTemplateColumns: '1fr 1fr'"] {
+          .mission-grid {
             grid-template-columns: 1fr !important;
           }
-          #nosotros [style*="gridTemplateColumns: 'repeat(3, 1fr)'"] {
+          .stats-grid {
             grid-template-columns: 1fr !important;
+            padding: 1.5rem !important;
+          }
+          .stats-grid > div[style*="position: absolute"][style*="left: '33.33%'"],
+          .stats-grid > div[style*="position: absolute"][style*="left: '66.66%'"] {
+            display: none !important;
           }
         }
       `}</style>

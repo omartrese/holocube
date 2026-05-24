@@ -6,18 +6,17 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { gsap } from '@/lib/gsap'
 
 const IMAGES = [
-  { src: '/assets/cube-1.jpg', alt: 'HoloCube proyectando asistente holográfico — vista frontal' },
-  { src: '/assets/cube-2.jpg', alt: 'HoloCube con iluminación azul — detalle superior' },
-  { src: '/assets/cube-3.jpg', alt: 'HoloCube en entorno educativo — perspectiva lateral' },
+  { src: '/assets/cube-4.webp', alt: 'HoloCube proyectando asistente holográfico — vista frontal' },
+  { src: '/assets/cube-1.png',  alt: 'HoloCube con iluminación azul — detalle superior' },
+  { src: '/assets/cube-3.webp', alt: 'HoloCube en entorno educativo — perspectiva lateral' },
 ]
 
 function GalleryCell({
   src,
   alt,
-  gridArea,
   index,
 }: {
-  src: string; alt: string; gridArea: string; index: number
+  src: string; alt: string; index: number
 }) {
   const cellRef    = useRef<HTMLDivElement>(null)
   const overlayRef = useRef<HTMLDivElement>(null)
@@ -59,12 +58,11 @@ function GalleryCell({
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.65, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
       style={{
-        gridArea,
         position: 'relative',
         overflow: 'hidden',
         borderRadius: 3,
         background: '#080B12',
-        aspectRatio: index === 0 ? '4/5' : '4/3',
+        aspectRatio: index === 0 ? '2/3' : '4/3',
       }}
     >
       <Image
@@ -134,27 +132,47 @@ export default function Gallery() {
         </h2>
       </motion.div>
 
-      {/* Asymmetric grid */}
-      <div style={{
+      {/* Asymmetric grid — left tall, right stacked */}
+      <div className="gallery-grid" style={{
         display: 'grid',
-        gridTemplateColumns: '2fr 1fr',
-        gridTemplateRows: 'auto auto',
-        gridTemplateAreas: '"big small1" "big small2"',
-        gap: '12px',
+        gridTemplateColumns: 'repeat(2, 1fr)',
+        gridTemplateRows: 'repeat(2, 1fr)',
+        gap: '8px',
         maxWidth: 1100,
       }}>
-        <GalleryCell src={IMAGES[0].src} alt={IMAGES[0].alt} gridArea="big"    index={0} />
-        <GalleryCell src={IMAGES[1].src} alt={IMAGES[1].alt} gridArea="small1" index={1} />
-        <GalleryCell src={IMAGES[2].src} alt={IMAGES[2].alt} gridArea="small2" index={2} />
+        <div style={{ gridRow: 'span 2' }}>
+          <GalleryCell src={IMAGES[0].src} alt={IMAGES[0].alt} index={0} />
+        </div>
+        <div>
+          <GalleryCell src={IMAGES[1].src} alt={IMAGES[1].alt} index={1} />
+        </div>
+        <div style={{ gridColumnStart: 2 }}>
+          <GalleryCell src={IMAGES[2].src} alt={IMAGES[2].alt} index={2} />
+        </div>
       </div>
 
-      {/* Mobile stack */}
+      {/* Responsive */}
       <style>{`
+        @media (max-width: 1024px) {
+          .gallery-grid {
+            grid-template-columns: 1fr 1fr !important;
+            grid-template-rows: auto auto !important;
+          }
+          .gallery-grid > div:first-child {
+            grid-row: span 2 !important;
+          }
+          .gallery-grid > div:last-child {
+            grid-column-start: 2 !important;
+          }
+        }
         @media (max-width: 640px) {
-          #galeria > div:last-of-type {
+          .gallery-grid {
             grid-template-columns: 1fr !important;
             grid-template-rows: auto !important;
-            grid-template-areas: "big" "small1" "small2" !important;
+          }
+          .gallery-grid > div {
+            grid-row: auto !important;
+            grid-column: 1 !important;
           }
         }
       `}</style>

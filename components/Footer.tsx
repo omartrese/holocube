@@ -109,7 +109,7 @@ export default function Footer() {
           color: 'rgba(255,255,255,0.3)',
           letterSpacing: '0.08em',
         }}>
-          © 2025 HoloSphere Technologies S.L. — Getafe, Madrid
+          © {new Date().getFullYear()} HoloSphere Technologies S.L. — Getafe, Madrid
         </p>
         <p style={{
           fontFamily: 'var(--font-space-mono, "Space Mono", monospace)',

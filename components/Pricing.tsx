@@ -312,6 +312,19 @@ export default function Pricing() {
           </a>
         </motion.div>
       </div>
+
+      {/* Responsive */}
+      <style>{`
+        @media (max-width: 767px) {
+          #versiones {
+            padding-left: 1rem !important;
+            padding-right: 1rem !important;
+          }
+          #versiones > div:last-of-type {
+            gap: 1.2rem !important;
+          }
+        }
+      `}</style>
     </section>
   )
 }

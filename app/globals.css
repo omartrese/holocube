@@ -153,6 +153,11 @@ body::after {
     from { opacity: 0; transform: translateY(24px); }
     to   { opacity: 1; transform: translateY(0); }
   }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-10px); }
+  }
 }
 
 /* Reduced-motion: keep keyframes but make them instant/invisible */
@@ -165,6 +170,7 @@ body::after {
   @keyframes spin        { to { transform: none; } }
   @keyframes orbit-reverse{ to { transform: none; } }
   @keyframes fade-up     { from { opacity: 1; transform: none; } }
+  @keyframes float       { 0%, 100% { transform: none; } }
 }
 
 /* ─── Glitch title ───────────────────────────────────────────────────────── */
@@ -362,6 +368,23 @@ body::after {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #fff;
+}
+
+/* ─── Responsive breakpoint helpers ──────────────────────────────────────── */
+@media (max-width: 640px) {
+  .section-title {
+    font-size: clamp(1.1rem, 6vw, 1.5rem) !important;
+    letter-spacing: 0.1em !important;
+  }
+  .hud-tag {
+    font-size: 0.5rem !important;
+  }
+  .btn-primary,
+  .btn-outline {
+    height: 40px !important;
+    padding: 0 1.2rem !important;
+    font-size: 0.62rem !important;
+  }
 }
 
 /* ─── Scroll indicator ───────────────────────────────────────────────────── */
