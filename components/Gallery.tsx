@@ -11,6 +11,12 @@ const IMAGES = [
   { src: '/assets/cube-3.webp', alt: 'HoloCube en entorno educativo — perspectiva lateral' },
 ]
 
+const HOVER_LABELS = [
+  'VISTA DEL HOLOCUBE EN TAMAÑO REAL',
+  'HOLOCUBE PROYECTANDO LA ANTIGUA ROMA HIPERREALISTA',
+  'PLANOS DEL DISEÑO DE HOLOCUBE',
+]
+
 function GalleryCell({
   src,
   alt,
@@ -98,7 +104,7 @@ function GalleryCell({
             letterSpacing: '0.15em',
             color: '#fff',
           }}>
-            PROYECCIÓN ACTIVA
+            {HOVER_LABELS[index]}
           </p>
         </div>
       </div>
@@ -139,6 +145,7 @@ export default function Gallery() {
         gridTemplateRows: 'repeat(2, 1fr)',
         gap: '8px',
         maxWidth: 1100,
+        margin: '0 auto',
       }}>
         <div style={{ gridRow: 'span 2' }}>
           <GalleryCell src={IMAGES[0].src} alt={IMAGES[0].alt} index={0} />
